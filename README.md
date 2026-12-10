@@ -1,195 +1,268 @@
 # VoiceScribe
 
-**VoiceScribe** is a Windows desktop app for speech-to-text transcription — fast, private, and fully offline.  
-Capture speech from your **microphone** or directly from **system audio** (any app playing on your speakers), and the transcribed text is automatically typed wherever your cursor is: in any text editor, browser, chat, IDE, or document.
+**Free, offline speech-to-text for Windows.**
+
+VoiceScribe turns speech into text right on your PC. It can listen to your **microphone**, to **system audio** (anything playing on your speakers: a call, a video, a podcast), or to **both at once**, and it types the text wherever your cursor is.
+
+> **VoiceScribe is free.** Recording, speech recognition, file transcription, history and all models run locally on your computer: no account, no card, no trial, no time limits.
+> The only paid part is optional: **Pro** adds unlimited AI text processing (Summary, Clean text, Translate). Everything else stays free whether you buy Pro or not.
 
 ---
 
-## Screenshots
+## Contents
+
+- [Free vs Pro](#free-vs-pro)
+- [Quick start](#quick-start)
+- [Recording](#recording)
+- [Live dialog](#live-dialog)
+- [History](#history)
+- [Transcribing files and Zoom recordings](#transcribing-files-and-zoom-recordings)
+- [Models](#models)
+- [AI text processing](#ai-text-processing)
+- [Settings overview](#settings-overview)
+- [Privacy](#privacy)
+- [System requirements](#system-requirements)
+- [FAQ](#faq)
+- [Feedback and support](#feedback-and-support)
+
+---
+
+## Free vs Pro
+
+| | **Free** | **Pro** (optional) |
+|---|---|---|
+| Real-time transcription, no limits | ✅ | ✅ |
+| Microphone, system audio, or both | ✅ | ✅ |
+| Audio and video file transcription | ✅ | ✅ |
+| All speech models (Zipformer, Whisper) | ✅ | ✅ |
+| History, search, playback, re-transcribe, speaker separation | ✅ | ✅ |
+| Works fully offline | ✅ | ✅ |
+| AI text processing (Summary, Clean text, Translate) | 10 requests a day | Unlimited |
+| Custom titles for recordings | — | ✅ |
+
+Speech recognition never needs internet or a license. Only AI text processing goes online, because it runs on the VoiceScribe server.
+
+---
+
+## Quick start
+
+1. Download `VoiceScribe_Setup.exe` from the [Releases](../../releases) page and run it. You don't need admin rights.
+2. Open **Settings → Models** and download a model for your language. See [Which model should I choose?](#which-model-should-i-choose)
+3. Go back to **Dashboard**, pick a source (**Microphone**, **System** or **Both**) and press **Start Recording**, or press the global hotkey `Win + Ctrl` in any app.
+4. Speak. When you stop, the text is typed at your cursor and saved to **History**.
 
 ![Dashboard](screenshots/dashboard.png)
-![Models Settings](screenshots/models.png)
 
 ---
 
-## Key Features
+## Recording
 
-- **Offline by default** — speech recognition runs 100% locally, your voice never leaves your computer. No internet required for transcription.
-- **Two audio sources** — capture from a **microphone** or from **system audio** (speakers/headphones). Transcribe a video, podcast, meeting, or any audio playing on your PC — no extra software needed.
-- **Works in any app** — text is inserted directly at the cursor position in any active window (browser, Word, Slack, VS Code, etc.).
-- **Global hotkey** — start/stop recording from any app with a keyboard shortcut. Fully customizable — set any combination you prefer. Default is `Win+Ctrl`.
-- **Multiple languages** — Russian, English, Chinese, Korean, Japanese, Vietnamese, Thai, and many others via dedicated language models.
-- **Transcription history** — all your transcriptions are saved and searchable.
-- **AI text post-processing** *(optional, requires internet)* — LLM-powered cleanup after each transcription: removes filler words (*"um"*, *"uh"*), fixes sentence boundaries, groups sentences into paragraphs, formats lists and enumerations.
-- **Output language / translation** *(optional, requires internet)* — automatically translate the result into a different language. Transcribe in Russian, get output in English — or any other combination.
-- **Flexible text insertion modes** — insert at cursor, append to end of field, or replace selected text.
-- **File transcription** — drop an audio file (MP3, WAV, M4A, OGG) or a video (MP4, MKV, AVI) into the **History** page and VoiceScribe will transcribe it offline, exactly like a live recording. The result is saved as a regular history entry — searchable, replayable, and available for AI post-processing.
-- **Pause detection** — silence automatically starts a new paragraph, so your transcribed text is structured.
-- **System tray** support — runs quietly in the background.
+### Audio sources
+
+Pick the source on the Dashboard or in **Settings → Audio**:
+
+| Source | What it records | Good for |
+|---|---|---|
+| **Microphone** | Your voice | Dictation, notes, messages |
+| **System** | Everything your PC plays (speakers or headphones) | Videos, podcasts, webinars, the other side of a call |
+| **Both** | Microphone and system audio as two separate tracks | Calls and meetings: you and the other side, as a dialog |
+
+System audio uses Windows' built-in loopback capture, so you don't need a virtual audio cable or any extra software.
+
+With **Both**, the transcript is built as a dialog. Each line comes from either your microphone or the system audio. To label the lines with `Mic:` / `Speaker:`, turn on **Settings → Audio → Label speakers in transcript**. The setting applies to new transcriptions; existing recordings are not changed.
+
+### Checking your devices
+
+**Settings → Audio** has a card for each device with a live level meter and a status (*Signal detected*, *No signal*, *Device disconnected*). Say something or play a sound to check that the right device is picked. If a device has disappeared, press **Rescan**.
+
+While you are recording, the Dashboard shows a level bar for each channel. If a channel stays silent for a few seconds, VoiceScribe warns you, for example when the microphone is muted or nothing is playing.
+
+### Hotkey
+
+The default hotkey is `Win + Ctrl`. It starts and stops recording from any app, and VoiceScribe doesn't need to be in focus. To change it, click the shortcut on the Dashboard, or open **Settings → Hotkeys**, click the field and press the new combination.
+
+### Where the text goes
+
+In **Settings → Text Behavior** you choose how the result is inserted:
+
+- **Insert at cursor** (default): types the text where the cursor is.
+- **Append to end**: always adds the text at the end of the document.
+- **Replace selection**: replaces the selected text, or inserts at the cursor if nothing is selected.
+
+You can also turn on **Auto-copy to clipboard**, and set the **pause duration** after which a new paragraph starts.
 
 ---
 
-## Audio Sources
+## Live dialog
 
-VoiceScribe supports two mutually exclusive input modes, switchable in **Settings → Audio**:
-
-### Microphone
-Standard input from any microphone connected to your system. Best for dictation and voice commands.
-
-### System Audio (Loopback)
-Captures whatever is currently playing through your speakers or headphones — a video, a podcast, a call, a browser tab. Uses native Windows WASAPI loopback, so no virtual audio cable or third-party software is required.
-
-> **Tip for System Audio:** Use a language-specific Zipformer model for best results. Whisper multilingual models work too but require more RAM and take longer to process.
+Turn on **Live dialog** on the Dashboard to follow the conversation in a separate window while you record. With the **Both** source, lines are split into *Me* (microphone) and *Speaker* (system audio). The window can stay on top of other windows, and you can copy everything with one click.
 
 ---
 
-## File Transcription
+## History
 
-VoiceScribe can transcribe existing audio and video files — no real-time recording needed.
+Every recording is saved in **History**, along with the audio unless you turn audio saving off.
 
-Open the **History** page and click the **Import** button in the top toolbar.
+- **Search** across all recordings. Filter by **Today**, **This Week**, **Favorites** and more.
+- **Two-panel view**: the list on the left, the selected recording on the right. You can switch to a simple list view.
+- **Listen**: click any line in the transcript to play from that moment. Recordings made with **Both** let you listen to *Both*, *Me · microphone* or *Other side · system audio*.
+- **Edit** the transcript text, or **Copy** it.
+- **Re-transcribe**: run the saved audio again with the model that is active now. For **Both** recordings you can redo both tracks or only one of them.
+- **Diarize**: split a recording into speakers (*Speaker 1*, *Speaker 2*, …). *Auto* works best for 2–4 people with distinct voices; you can also set the number of speakers yourself.
+- **Save audio as…** exports the recording. For **Both** recordings you can export the full stereo file (left channel: microphone, right channel: system audio) or one track.
+- **Favorites**: star a recording to find it quickly later.
+- **Titles** *(Pro)*: give a recording a name, for example *"Team sync with Anna"*. Titles are searchable too.
 
-![History page — Import button](screenshots/history_import.png)
+To keep only the text, turn off **Settings → General → Save audio recording**. Saved audio takes about 1 MB per minute, and without it you can't play back or re-transcribe a recording.
 
-> **Note on the button label:** The button currently reads *"Import audio file (WAV)"* — this is a UI translation quirk, not a format restriction. VoiceScribe accepts any common audio or video format; it extracts the audio track automatically before transcription.
+---
 
-Supported formats:
+## Transcribing files and Zoom recordings
+
+### Audio and video files
+
+Open **History** and click the import button in the toolbar. The button is labelled *"Import audio file (WAV)"*, but it accepts many formats:
 
 | Type | Formats |
 |---|---|
-| **Audio** | MP3, WAV, M4A, OGG, FLAC, AAC, and others |
-| **Video** | MP4, MKV, AVI, MOV, and others |
+| Audio | WAV, MP3, M4A, OGG, FLAC, AAC, WMA, OPUS |
+| Video | MP4, MKV, WEBM |
 
-VoiceScribe extracts the audio track and processes it through the same local ASR pipeline as a live recording. The result appears as a regular history entry — complete with timestamps, searchable text, and optional AI post-processing (punctuation, formatting, translation).
+![History: Import button](screenshots/history_import.png)
 
-**Typical use cases:**
-- Transcribe a recorded meeting, lecture, or interview
-- Convert a podcast or video file to text for editing or reference
-- Transcribe with a fast model first, then switch to a larger one and re-transcribe if the result isn't accurate enough
+The file is transcribed offline with the active model and appears in History like any other recording, with playback, search, re-transcribe and AI processing.
 
-> **Tip — switching models:** Not happy with the result? Go to **Settings → Models → Active Model**, pick a different model (e.g. upgrade from a small Zipformer to Whisper Large), then open the history entry and hit **Re-transcribe**. The original audio is preserved — you can run it through any installed model at any time, without re-recording or re-importing the file.
+> **Tip:** Try a fast model first. If the result isn't good enough, switch to a larger model in **Settings → Models** and press **Re-transcribe** on the recording. The audio is kept, so you don't need to import the file again.
 
-> **Performance note:** File transcription runs fully offline using the model selected in **Settings → Models**. Processing time depends on file length and model size — a 60-minute file on a mid-range CPU typically takes 3–6 minutes.
+### Zoom: a transcript per participant
 
----
+Zoom can save a separate audio file for each participant. VoiceScribe turns those files into a dialog with the participants' names.
 
-## System Requirements
-
-- Windows 10 / 11 (64-bit)
-- 4 GB RAM minimum (8 GB recommended for Whisper large models)
-- ~300–600 MB disk space for the app + model
+1. In Zoom: **Settings → Recording**, turn on *"Record a separate audio file for each participant who speaks"*.
+2. Record the meeting locally (**Record → Record on this computer**).
+3. In VoiceScribe, either:
+   - turn on **Settings → General → Calls → After a Zoom call — transcript by participant** and set the Zoom recordings folder. After the call, VoiceScribe waits for Zoom to finish converting and adds the dialog to History automatically; or
+   - use **History → Import a Zoom recording (transcript by participant)…** and pick the meeting folder.
 
 ---
 
-## Installation
+## Models
 
-1. Download the latest installer from the [Releases](../../releases) page.
-2. Run `VoiceScribe_Setup.exe` — no admin rights required, no internet needed during install.
-3. Launch **VoiceScribe**.
+VoiceScribe needs a speech recognition model. You download a model once and keep it on your PC; after that it works offline.
 
----
+Open **Settings → Models**:
 
-## First-Time Setup: Downloading a Model
+- **Active Model** at the top shows the model in use. Switch between installed models here, no restart needed.
+- **Available models** lists models by language. Click **Download** next to a model; when it's installed, click **Set as Current**.
 
-VoiceScribe requires a speech recognition model before you can start transcribing.  
-Models are downloaded once and stored locally. The **Settings → Models** page is split into two sections:
+You can keep several models installed and switch between them at any time.
 
-- **Active Model** — shows which model is currently loaded and lets you switch between installed models instantly.
-- **Download Models** — browse and download new models by language.
-
----
-
-### Step 1 — Open Settings → Models → Download Models
-
-Click **Settings** in the left sidebar, then select **Models**.  
-Scroll to the **Download Models** section.
-
-### Step 2 — Choose your language and model type
-
-From the **Language** dropdown, choose the language of the audio you'll be transcribing.  
-Then pick a model from the **Select Model** dropdown.
-
-#### Which model type should I choose?
-
-There are two families of models:
+### Which model should I choose?
 
 | Model type | Languages | Speed | Accuracy | RAM |
 |---|---|---|---|---|
-| **Zipformer** | One language only | ⚡ Very fast | ✅ Excellent for that language | Low |
-| **Whisper** | 99 languages (Multilingual) | Slower | Good across languages | Higher |
+| **Zipformer** | One language | ⚡ Very fast | Excellent for that language | Low |
+| **Whisper** | 99 languages | Slower | Good across languages | Higher |
 
-> **Recommendation:** If you primarily work with one language, always choose a **Zipformer** model for that language (e.g. *Russian*, *English*, *Chinese*, *Korean*).  
-> Zipformer models are faster, have lower latency, and are **significantly more accurate** than Whisper for the language they were trained on.  
-> Use **Whisper** only if you need to switch between languages frequently or transcribe mixed-language audio.
+**Recommendation:** if you mostly speak one language, choose a **Zipformer** model for it. It's faster and more accurate than Whisper for that language. Use **Whisper** if you switch languages often or transcribe mixed-language audio.
 
-#### Model size
-
-| Size | Quality | Use case |
+| Model size | Quality | Use case |
 |---|---|---|
-| ~60–100 MB | Decent | Fast machines, quick testing, low RAM |
-| **200–300 MB** | **Best** | **Recommended for everyday use** |
+| ~60–100 MB | Decent | Quick tests, low RAM |
+| **200–300 MB** | **Best** | **Everyday use** |
 
-> Larger models handle accents better and make fewer mistakes on uncommon words. The extra download size is worth it for daily use.
+### Whisper: set the speech language
 
-### Step 3 — Download
+Whisper models show a **Speech Language** option. If you know the language you speak, select it instead of *Auto*. Whisper is then faster, more accurate and less likely to produce random text during silence.
 
-Click **Download** and wait for the progress bar to complete.  
-The model will appear in the **Active Model** section once installed.
-
----
-
-### Step 4 — Select the Active Model
-
-Once a model is downloaded, go to the **Active Model** section at the top of the Models page.
-
-1. Use the **Language** filter to narrow the list to your language.
-2. Pick the model from the **Model** dropdown — it loads automatically, no restart needed.
-
-> You can download multiple models and switch between them at any time from this section.
+> This is the language you **speak**, not the language you want the text in. To translate, use AI text processing (see below).
 
 ---
 
-### Step 5 (Whisper only) — Set Speech Language
+## AI text processing
 
-If you are using a **Whisper Multilingual** model, you will see a **Speech Language** dropdown in the Active Model section.
+AI features are **optional** and are the only part of VoiceScribe that needs internet: the text, not the audio, is sent to the VoiceScribe server. They are off until you turn on **Settings → AI Engine → Enable cloud AI processing**.
 
-**⚠️ Always set this to the language you are speaking — do not leave it on Auto if you know your language.**
+**After each dictation** (**Settings → AI Text Processing**), AI can automatically:
 
-| Setting | When to use |
+- remove filler words (*"um"*, *"uh"*);
+- fix sentence boundaries, capitalization and punctuation;
+- group sentences into paragraphs and format lists;
+- translate the result into another language (**Output language**).
+
+**For any saved recording**, open it in History and switch to the **AI Processing** tab:
+
+| Action | Result |
 |---|---|
-| **Auto** | Mixed-language audio, or you don't know the language in advance |
-| **Your language** (e.g. Russian, Greek, Filipino) | Any time you know what language you'll be speaking |
+| **Summary** | A short summary with key topics and action items |
+| **Clean text** | The transcript without filler words, with punctuation and paragraphs fixed |
+| **Translate** | The transcript in the language you pick |
 
-Setting the language explicitly makes Whisper:
-- **Faster** — it skips language detection on every segment
-- **More accurate** — it stops guessing and focuses on the right vocabulary
-- **Less likely to hallucinate** — Auto mode sometimes produces random text during silence or noise
+The original transcript is never changed. You can run an action again with **Regenerate**.
 
-> **This setting is for the language you _speak_, not the language you want output in.**  
-> If you want to translate speech to another language, use **AI Output Language** in **Settings → AI Text Processing**.
+The free plan includes **10 AI requests a day**. **Pro** removes the limit (**Settings → License**).
 
 ---
 
-## Tips
+## Settings overview
 
-- **Hotkey** — you don't need to keep VoiceScribe in focus. Press your configured hotkey in any window to toggle recording. Default is `Win+Ctrl`, change it in **Settings → Hotkeys**.
-- **System Audio** — to transcribe a video or podcast, switch to *System Audio* in **Settings → Audio**, play the media, and press the hotkey. No virtual cable needed.
-- **Pause = new paragraph** — natural pauses in speech are detected and converted into paragraph breaks automatically.
-- **AI cleanup** — enable **AI Text Processing** in Settings for automatic punctuation and grammar corrections after each transcription.
-- **Switching models** — you can install several models and switch the active one in **Settings → Models → Active Model** without restarting the app.
-- **Re-transcribe with a better model** — recorded something but not satisfied with the accuracy? Switch to a larger or more accurate model in **Settings → Models**, then open the history entry and tap **Re-transcribe**. The audio is always saved locally, so you can redo transcription with any model at any time.
-- **Whisper + specific language** — if you use Whisper and notice it occasionally switching to English or producing garbled text, set the Speech Language explicitly instead of using Auto.
+| Section | What's there |
+|---|---|
+| **General** | Start with Windows, tray behaviour, notifications, saving to history and saving audio, Zoom calls, crash reports |
+| **Appearance** | Theme (dark or light), interface language, UI scale, text size |
+| **Hotkeys** | The recording hotkey |
+| **Audio** | Source, devices, level meters, speaker labels |
+| **Models** | Download and switch speech models, speech language |
+| **Text Behavior** | Insertion mode, clipboard, pauses and paragraphs |
+| **AI Engine** | Turn cloud AI processing on or off |
+| **AI Text Processing** | Automatic cleanup and translation after dictation |
+| **License** | Activate or manage Pro |
+| **Updates** / **About** | Version, updates, feedback |
 
 ---
 
-## Feedback & Support
+## Privacy
 
-Have a question, found a bug, or want to suggest a feature?  
-Send an email to **noreply.voicescribe@gmail.com** — or use the **Send Feedback** button in **Settings → About**.
+- Speech recognition runs **100% on your PC**. Your audio never leaves your computer.
+- Recordings and history are stored locally.
+- The only data sent over the internet is the **text** of a recording, and only when you use an AI feature. With AI turned off, VoiceScribe works fully offline.
+- If VoiceScribe crashes, it offers to send a crash report. The report doesn't contain your history or recordings, and you choose whether to send it.
+
+---
+
+## System requirements
+
+- Windows 10 or 11, 64-bit
+- 4 GB RAM (8 GB recommended for large Whisper models)
+- About 300–600 MB of disk space for the app and one model
+
+---
+
+## FAQ
+
+**Is VoiceScribe really free?**
+Yes. Recording, transcription, file import, history and all models are free with no time limits. Pro is an optional subscription that only adds unlimited AI processing and recording titles.
+
+**Does it work without internet?**
+Yes. Internet is needed only to download models and to use the optional AI features.
+
+**The transcript has mistakes. What can I do?**
+Use a larger model or a Zipformer model for your language. For Whisper, set the **Speech Language** instead of *Auto*. Then press **Re-transcribe** on the recording.
+
+**Nothing is recorded from system audio.**
+Make sure something is actually playing, and check **Settings → Audio**: the System audio card should show *Signal detected* while sound plays.
+
+**How do I transcribe a call with both sides?**
+Choose **Both** as the source. Your microphone and the call audio are recorded as separate tracks and transcribed as a dialog.
+
+---
+
+## Feedback and support
+
+Questions, bugs or ideas: write to **noreply.voicescribe@gmail.com**, or use **Send Feedback** in **Settings → About**.
 
 ---
 
 ## License
 
-VoiceScribe is commercial software. A license is required after the trial period.  
-Manage your license in **Settings → License**.
+VoiceScribe is free to download and use. An optional paid **Pro** subscription unlocks additional AI features. Manage it in **Settings → License**.
